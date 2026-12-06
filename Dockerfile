@@ -6,6 +6,8 @@ COPY src ./src
 RUN mvn clean verify -B
 
 FROM eclipse-temurin:21-jre-alpine
+# Pull patched Alpine packages (openssl, busybox) that the base image tag may not include yet.
+RUN apk upgrade --no-cache
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
 USER 10001:10001
